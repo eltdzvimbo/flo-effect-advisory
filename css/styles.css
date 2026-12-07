@@ -408,6 +408,26 @@ h3,
   letter-spacing: 0.18em;
 }
 
+.compass-needle {
+  transform-box: view-box;
+  transform-origin: center;
+  animation:
+    compass-settle 2.2s cubic-bezier(0.18, 0.9, 0.28, 1.12) 0.1s both,
+    compass-drift 4.5s ease-in-out 2.3s infinite;
+}
+
+@keyframes compass-settle {
+  0% { transform: rotate(-110deg); }
+  55% { transform: rotate(28deg); }
+  76% { transform: rotate(-14deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes compass-drift {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+
 .page-hero {
   background: var(--pine-deep);
   color: var(--cream);
@@ -1045,5 +1065,9 @@ form.is-done {
 
   .btn {
     transition: none;
+  }
+
+  .compass-needle {
+    animation: none;
   }
 }
